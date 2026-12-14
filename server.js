@@ -110,6 +110,10 @@ app.get('*', (req, res) => {
   return res.sendFile(path.join(__dirname, 'category.html'));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server running at http://${HOST}:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Server running at http://${HOST}:${PORT}`);
+  });
+}
+
+export default app;
