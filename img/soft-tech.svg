@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 155" width="360" height="155">
+  <defs>
+    <style>
+      .soft-text {
+        font-family: 'Arial Black', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 52px;
+        fill: #F27B1D;
+        letter-spacing: 1.5px;
+      }
+      .tech-text {
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 40px;
+        fill: #008FD5;
+        letter-spacing: 1.5px;
+      }
+      .ltd-text {
+        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 800;
+        font-style: italic;
+        font-size: 22px;
+        fill: #F27B1D;
+        letter-spacing: 1px;
+      }
+    </style>
+  </defs>
+
+  <!-- Top blue swoosh arc -->
+  <path d="M 118 52 C 165 -6, 290 -4, 344 76 C 284 8, 175 10, 132 58 Z" fill="#008FD5" />
+
+  <!-- Bottom orange swoosh arc -->
+  <path d="M 42 94 C 6 138, 344 140, 332 88 C 352 148, -6 146, 42 94 Z" fill="#F27B1D" />
+
+  <!-- SOFT -->
+  <text x="14" y="80" class="soft-text">SOFT</text>
+
+  <!-- Accent star -->
+  <polygon points="96,90 99.6,97.6 108,98.6 101.8,104.3 103.5,112.5 96,108.4 88.5,112.5 90.2,104.3 84,98.6 92.4,97.6" fill="#008FD5" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" />
+
+  <!-- TECH -->
+  <text x="126" y="114" class="tech-text">TECH</text>
+
+  <!-- LTD -->
+  <text x="256" y="114" class="ltd-text">LTD</text>
+</svg>
