@@ -1,8 +1,61 @@
 {
-    "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": "/server.js"
-        }
-    ]
+  "version": 2,
+  "builds": [
+    {
+      "src": "server.js",
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "*.html",
+          "css/**",
+          "js/**",
+          "img/**",
+          "account/**",
+          "information/**",
+          "tool/**"
+        ]
+      }
+    },
+    {
+      "src": "css/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "js/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "img/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "account/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "information/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "tool/**",
+      "use": "@vercel/static"
+    },
+    {
+      "src": "*.html",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "^/$",
+      "dest": "/index.html"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/server.js"
+    }
+  ]
 }

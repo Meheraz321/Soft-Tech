@@ -5,6 +5,7 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const ROOT_DIR = fs.existsSync(path.join(__dirname, 'index.html')) ? __dirname : process.cwd();
 
 const app = express();
 const PORT = 3000;
@@ -14,7 +15,7 @@ const HOST = '0.0.0.0';
 const productSlugs = new Set();
 const categorySlugs = new Set();
 try {
-  const catalogSrc = fs.readFileSync(path.join(__dirname, 'js', 'catalog-data.js'), 'utf8');
+  const catalogSrc = fs.readFileSync(path.join(ROOT_DIR, 'js', 'catalog-data.js'), 'utf8');
   const prodMatch = catalogSrc.match(/var ALL_PRODUCTS\s*=\s*(\[[\s\S]*?\]);\s*\n/);
   if (prodMatch) {
     for (const p of JSON.parse(prodMatch[1])) {
@@ -54,10 +55,10 @@ const INFO_PAGES = new Set([
   'tool/btu_calculator'
 ]);
 
-app.use(express.static(__dirname, { extensions: ['html'] }));
+app.use(express.static(ROOT_DIR, { extensions: ['html'] }));
 
 app.get(['/', '/home'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
+  res.sendFile(path.join(ROOT_DIR, 'index.html'));
 });
 
 app.get(['/information/offer', '/12-12-deal', '/12-12', '/city-it-mega-fair-2026'], (req, res) => {
@@ -81,15 +82,15 @@ app.get('/account/register', (req, res) => {
 });
 
 app.get(['/checkout/cart', '/checkout/checkout', '/checkout'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'checkout.html'));
+  res.sendFile(path.join(ROOT_DIR, 'checkout.html'));
 });
 
 app.get(['/product/compare', '/common/compare/index'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'compare.html'));
+  res.sendFile(path.join(ROOT_DIR, 'compare.html'));
 });
 
 app.get(['/product/search', '/search'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'category.html'));
+  res.sendFile(path.join(ROOT_DIR, 'category.html'));
 });
 
 app.get('*', (req, res) => {
@@ -100,14 +101,14 @@ app.get('*', (req, res) => {
   const cleanPath = req.path.replace(/^\/+|\/+$/g, '').toLowerCase();
 
   if (INFO_PAGES.has(cleanPath) || cleanPath.startsWith('service/') || cleanPath.startsWith('information/')) {
-    return res.sendFile(path.join(__dirname, 'page.html'));
+    return res.sendFile(path.join(ROOT_DIR, 'page.html'));
   }
 
   if (productSlugs.has(cleanPath)) {
-    return res.sendFile(path.join(__dirname, 'product.html'));
+    return res.sendFile(path.join(ROOT_DIR, 'product.html'));
   }
 
-  return res.sendFile(path.join(__dirname, 'category.html'));
+  return res.sendFile(path.join(ROOT_DIR, 'category.html'));
 });
 
 if (!process.env.VERCEL) {
