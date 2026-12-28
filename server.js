@@ -57,6 +57,10 @@ const INFO_PAGES = new Set([
 
 app.use(express.static(ROOT_DIR, { extensions: ['html'] }));
 
+app.all('/api/ads', (_req, res) => {
+  res.json([]);
+});
+
 app.get(['/', '/home'], (req, res) => {
   res.sendFile(path.join(ROOT_DIR, 'index.html'));
 });
