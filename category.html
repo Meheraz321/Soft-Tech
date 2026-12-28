@@ -18,7 +18,7 @@
     <style>
     .after-header { background: #fff; border-bottom: 1px solid #eceef2; padding: 14px 0 18px !important; margin: 0 !important; }
     .after-header .breadcrumb { margin-bottom: 12px; }
-    .after-header .cat-title { font-size: 21px; font-weight: 600; color: #3749bb; margin: 0 0 8px; line-height: 1.3; }
+    .after-header .cat-title { font-size: 21px; font-weight: 600; color: #0F172A; margin: 0 0 8px; line-height: 1.3; }
     .after-header .cat-desc { font-size: 13px; color: #111; line-height: 1.6; margin: 0 0 12px; }
     .child-list { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
     .child-list a {
@@ -26,11 +26,12 @@
       background: #fff; border: 1px solid #d7dce5; border-radius: 20px;
       text-decoration: none; transition: all .18s ease; line-height: 1.3;
     }
-    .child-list a:hover, .child-list a.active { background: #3749bb; color: #fff; border-color: #3749bb; }
+    .child-list a:hover, .child-list a.active { background: #0F172A; color: #fff; border-color: #0F172A; }
 
     .p-item-page .p-item { flex: 0 0 25%; max-width: 25%; padding: 0 5px 10px; }
     @media (max-width: 1199px) { .p-item-page .p-item { flex: 0 0 33.333%; max-width: 33.333%; } }
     @media (max-width: 767px) { .p-item-page .p-item { flex: 0 0 50%; max-width: 50%; } }
+    @media (max-width: 359px) { .p-item-page .p-item { flex: 0 0 100%; max-width: 100%; } }
     .p-item-page .p-item-inner { display:flex; flex-direction:column; height:100%; background:#fff; border-radius:5px; box-shadow:0 1px 1px rgba(0,0,0,.08); }
     .p-item-page .p-item-inner:hover { box-shadow:0 5px 12px rgba(0,0,0,.1); }
     .p-item-page .p-item-img { text-align:center; padding:18px 14px 10px; border-bottom:3px solid rgba(55,73,187,.04); }
@@ -38,16 +39,16 @@
     .p-item-page .p-item-details { padding:12px 15px 14px; display:flex; flex-direction:column; flex:1; }
     .p-item-page .p-item-name { font-size:14px; font-weight:600; line-height:1.4; margin:0 0 10px; min-height:40px; }
     .p-item-page .p-item-name a { color:#111; text-decoration:none; }
-    .p-item-page .p-item-name a:hover { color:#ef4a23; text-decoration:underline; }
+    .p-item-page .p-item-name a:hover { color:#0D9488; text-decoration:underline; }
     .p-item-page .short-description { flex:1; margin:0 0 12px; padding-bottom:10px; border-bottom:1px solid #eee; }
     .p-item-page .short-description ul { list-style:disc; margin:0; padding-left:16px; }
     .p-item-page .short-description li { font-size:13px; color:#666; line-height:1.5; margin-bottom:4px; }
-    .p-item-page .p-item-price { text-align:center; padding:4px 0 10px; font-size:17px; font-weight:700; color:#ef4a23; }
+    .p-item-page .p-item-price { text-align:center; padding:4px 0 10px; font-size:17px; font-weight:700; color:#0D9488; }
     .p-item-page .p-item-price .price-old { font-size:13px; font-weight:500; color:#666; text-decoration:line-through; margin-left:6px; }
     .p-item-page .p-item .actions { display:flex; flex-direction:column; gap:6px; }
     .p-item-page .p-item .st-btn { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; height:36px; border-radius:4px; font-size:13px; font-weight:600; cursor:pointer; border:none; text-decoration:none; transition:all .15s ease; }
-    .p-item-page .p-item .btn-buy { background:rgba(55,73,187,.08); color:#3749bb; }
-    .p-item-page .p-item .btn-buy:hover { background:#3749bb; color:#fff; }
+    .p-item-page .p-item .btn-buy { background:rgba(55,73,187,.08); color:#0F172A; }
+    .p-item-page .p-item .btn-buy:hover { background:#0F172A; color:#fff; }
     .p-item-page .p-item .btn-compare { background:transparent; color:#666; height:28px; font-weight:500; }
     .p-item-page .p-item .btn-compare:hover { background:#f1f5f9; color:#111; }
 
@@ -56,18 +57,18 @@
     .price-filter-card .pf-title { font-size:15px; font-weight:600; color:#111; padding-bottom:10px; margin-bottom:18px; border-bottom:1px solid #eceef2; }
     .dual-range-wrap { position:relative; height:22px; margin:0 2px 16px; }
     .dual-range-track { position:absolute; top:9px; left:0; right:0; height:4px; background:#e2e8f0; border-radius:2px; }
-    .dual-range-fill { position:absolute; top:9px; height:4px; background:#ef4a23; border-radius:2px; }
+    .dual-range-fill { position:absolute; top:9px; height:4px; background:#0D9488; border-radius:2px; }
     .dual-range-wrap input[type=range] {
       position:absolute; left:0; top:0; width:100%; height:22px; margin:0;
       pointer-events:none; -webkit-appearance:none; appearance:none; background:transparent;
     }
     .dual-range-wrap input[type=range]::-webkit-slider-thumb {
       pointer-events:auto; -webkit-appearance:none; width:16px; height:16px; border-radius:50%;
-      background:#fff; border:3px solid #ef4a23; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.25);
+      background:#fff; border:3px solid #0D9488; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.25);
     }
     .dual-range-wrap input[type=range]::-moz-range-thumb {
       pointer-events:auto; width:16px; height:16px; border-radius:50%;
-      background:#fff; border:3px solid #ef4a23; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.25);
+      background:#fff; border:3px solid #0D9488; cursor:pointer; box-shadow:0 1px 3px rgba(0,0,0,.25);
     }
     .pf-inputs { display:flex; justify-content:space-between; gap:14px; }
     .pf-inputs input { width:48%; height:32px; border:1px solid #c5cbd5; border-radius:2px; text-align:center; font-size:13px; color:#111; font-weight:500; }
@@ -80,10 +81,12 @@
     .filters .filter-group .items { padding:10px 18px 14px; max-height:240px; overflow-y:auto; }
     .filters .filter-group label.filter { display:flex; align-items:center; gap:8px; margin:0 0 8px; font-size:13px; color:#111; cursor:pointer; }
     .filters .filter-group label.filter:last-child { margin-bottom:0; }
-    .filters .filter-group label.filter input { accent-color:#3749bb; width:15px; height:15px; cursor:pointer; }
+    .filters .filter-group label.filter input { accent-color:#0F172A; width:15px; height:15px; cursor:pointer; }
 
     @media screen and (min-width:1300px) { .tool-btn { display:none !important; } }
     </style>
+    <link href="/css/softtech-premium.css" rel="stylesheet" media="screen">
+    <script defer src="/js/softtech-motion.js"></script>
 </head>
 <body class="p-item-page">
 <header id="header">
@@ -208,7 +211,7 @@
                                                 href="/rowa-television">ROWA</a>
                                         </li>
                                         <li class="nav-item">
-                                            <a class="nav-link" href="">Realview</a>
+                                            <a class="nav-link" href="/television-startech">Realview</a>
                                         </li>
                                         <li class="nav-item">
                                             <a class="nav-link" href="/led-tv">LED TV</a>
@@ -962,7 +965,7 @@
                                             href="/wiwu-laptop-bag-backpack">WiWU</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="">Xiaomi</a>
+                                        <a class="nav-link" href="/laptop-bag-backpack">Xiaomi</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link"
@@ -4205,10 +4208,10 @@
                                         <a class="nav-link" href="/hpe-server">HPE</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="">Cisco</a>
+                                        <a class="nav-link" href="/server-networking/server">Cisco</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="">ASUS </a>
+                                        <a class="nav-link" href="/server-networking/server">ASUS </a>
                                     </li>
                                 </ul>
                             </li>
@@ -6401,7 +6404,7 @@
                     <div class="p-items-wrap" id="cat-products-grid"></div>
                     <div class="bottom-bar ws-box" style="padding:12px 20px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;">
                         <span id="cat-showing-text" style="font-size:13px;color:#666;">Showing results</span>
-                        <a href="/index.html" style="color:#3749bb;font-size:13px;font-weight:600;">Back to Home</a>
+                        <a href="/index.html" style="color:#0F172A;font-size:13px;font-weight:600;">Back to Home</a>
                     </div>
                 </div>
             </div>
@@ -6648,7 +6651,9 @@ document.addEventListener("DOMContentLoaded", function () {
       activeDyn[g].push(el.value);
     });
 
+    var priceFiltered = minP > 0 || maxP < globalMax;
     var list = baseProducts.filter(function (item) {
+      if (item.price <= 0 && priceFiltered) return false;
       if (item.price > 0 && (item.price < minP || item.price > maxP)) return false;
       if (checkedAvail.length && checkedAvail.indexOf(item.status) === -1) return false;
       var groupKeys = Object.keys(activeDyn);
@@ -6666,7 +6671,7 @@ document.addEventListener("DOMContentLoaded", function () {
     showingEl.textContent = "Showing 1 to " + shown.length + " of " + list.length + " (" + shortHeading + ")";
 
     if (!shown.length) {
-      gridEl.innerHTML = '<div class="ws-box" style="width:100%;padding:40px;text-align:center;color:#666;">No products matched the selected filter. <a href="#" id="reset-filters" style="color:#3749bb;font-weight:600;">Reset Filters</a></div>';
+      gridEl.innerHTML = '<div class="ws-box" style="width:100%;padding:40px;text-align:center;color:#666;">No products matched the selected filter. <a href="#" id="reset-filters" style="color:#0F172A;font-weight:600;">Reset Filters</a></div>';
       var rst = document.getElementById("reset-filters");
       if (rst) rst.onclick = function (e) {
         e.preventDefault();
@@ -6692,7 +6697,9 @@ document.addEventListener("DOMContentLoaded", function () {
           '<div class="short-description"><ul>' + specsHtml + '</ul></div>' +
           '<div class="p-item-price"><span class="price-new">' + item.priceText + '</span>' + oldHtml + '</div>' +
           '<div class="actions">' +
-            '<span class="st-btn btn-buy" data-buy-slug="' + item.slug + '"><i class="material-icons" style="font-size:17px;">shopping_cart</i> Buy Now</span>' +
+            ((item.price || 0) > 0
+              ? '<span class="st-btn btn-buy" data-buy-slug="' + item.slug + '"><i class="material-icons" style="font-size:17px;">shopping_cart</i> Buy Now</span>'
+              : '<a class="st-btn btn-buy" href="' + prodHref + '" style="opacity:0.65;background:#f1f5f9;color:#475569;">' + (item.priceText || item.status || 'View Details') + '</a>') +
             '<span class="st-btn btn-compare" data-cmp-slug="' + item.slug + '"><i class="material-icons" style="font-size:16px;">library_add</i> Add to Compare</span>' +
           '</div>' +
         '</div>' +

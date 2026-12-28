@@ -1,48 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 155" width="360" height="155">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="240" height="56" role="img" aria-label="Soft Tech">
   <defs>
-    <style>
-      .soft-text {
-        font-family: 'Arial Black', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-        font-weight: 900;
-        font-style: italic;
-        font-size: 52px;
-        fill: #F27B1D;
-        letter-spacing: 1.5px;
-      }
-      .tech-text {
-        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        font-weight: 900;
-        font-style: italic;
-        font-size: 40px;
-        fill: #008FD5;
-        letter-spacing: 1.5px;
-      }
-      .ltd-text {
-        font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-        font-weight: 800;
-        font-style: italic;
-        font-size: 22px;
-        fill: #F27B1D;
-        letter-spacing: 1px;
-      }
-    </style>
+    <linearGradient id="stMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
   </defs>
-
-  <!-- Top blue swoosh arc -->
-  <path d="M 118 52 C 165 -6, 290 -4, 344 76 C 284 8, 175 10, 132 58 Z" fill="#008FD5" />
-
-  <!-- Bottom orange swoosh arc -->
-  <path d="M 42 94 C 6 138, 344 140, 332 88 C 352 148, -6 146, 42 94 Z" fill="#F27B1D" />
-
-  <!-- SOFT -->
-  <text x="14" y="80" class="soft-text">SOFT</text>
-
-  <!-- Accent star -->
-  <polygon points="96,90 99.6,97.6 108,98.6 101.8,104.3 103.5,112.5 96,108.4 88.5,112.5 90.2,104.3 84,98.6 92.4,97.6" fill="#008FD5" stroke="#FFFFFF" stroke-width="1.5" stroke-linejoin="round" />
-
-  <!-- TECH -->
-  <text x="126" y="114" class="tech-text">TECH</text>
-
-  <!-- LTD -->
-  <text x="256" y="114" class="ltd-text">LTD</text>
+  <!-- Minimalist geometric prism mark -->
+  <g transform="translate(4, 8)">
+    <rect x="0" y="0" width="40" height="40" rx="11" fill="#131A22" stroke="rgba(45,212,191,0.35)" stroke-width="1.2"/>
+    <path d="M12 24.5 L20 11 L28 24.5 L20 20.2 Z" fill="url(#stMarkGrad)"/>
+    <path d="M14.5 28.5 L20 24 L25.5 28.5 L20 31.5 Z" fill="#F8FAFC" opacity="0.92"/>
+  </g>
+  <!-- Crisp modern wordmark -->
+  <text x="55" y="34.5" font-family="'Plus Jakarta Sans', 'DM Sans', 'Segoe UI', system-ui, -apple-system, sans-serif" font-size="23" font-weight="700" letter-spacing="-0.6" fill="#FFFFFF">Soft<tspan fill="#2DD4BF">Tech</tspan></text>
+  <text x="56" y="47" font-family="'DM Sans', 'Segoe UI', system-ui, sans-serif" font-size="8.5" font-weight="600" letter-spacing="2.6" fill="#94A3B8">PRECISION RETAIL</text>
 </svg>

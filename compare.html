@@ -18,6 +18,8 @@
     <style>
 
     </style>
+    <link href="/css/softtech-premium.css" rel="stylesheet" media="screen">
+    <script defer src="/js/softtech-motion.js"></script>
 </head>
 <body class="product-compare">
 <header id="header">
@@ -142,7 +144,7 @@
                                                 href="/rowa-television">ROWA</a>
                                         </li>
                                         <li class="nav-item">
-                                            <a class="nav-link" href="">Realview</a>
+                                            <a class="nav-link" href="/television-startech">Realview</a>
                                         </li>
                                         <li class="nav-item">
                                             <a class="nav-link" href="/led-tv">LED TV</a>
@@ -896,7 +898,7 @@
                                             href="/wiwu-laptop-bag-backpack">WiWU</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="">Xiaomi</a>
+                                        <a class="nav-link" href="/laptop-bag-backpack">Xiaomi</a>
                                     </li>
                                     <li class="nav-item">
                                         <a class="nav-link"
@@ -4139,10 +4141,10 @@
                                         <a class="nav-link" href="/hpe-server">HPE</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="">Cisco</a>
+                                        <a class="nav-link" href="/server-networking/server">Cisco</a>
                                     </li>
                                     <li class="nav-item">
-                                        <a class="nav-link" href="">ASUS </a>
+                                        <a class="nav-link" href="/server-networking/server">ASUS </a>
                                     </li>
                                 </ul>
                             </li>
@@ -6273,12 +6275,12 @@
     </section>
     <div class="bg-bt-gray p-tb-15">
         <div class="container">
-            <div class="ws-box" style="padding:24px;border-radius:4px;overflow-x:auto;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+            <div class="ws-box" style="padding:20px;border-radius:12px;overflow-x:auto;">
+                <div class="compare-page-head" style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px;">
                     <h1 style="font-size:20px;font-weight:700;margin:0;">Product Comparison</h1>
-                    <button type="button" id="cmp-clear-all" class="btn" style="height:34px;line-height:34px;font-size:13px;">Clear All</button>
+                    <button type="button" id="cmp-clear-all" class="btn" style="height:36px;line-height:34px;font-size:13px;">Clear All</button>
                 </div>
-                <div id="compare-table-wrap"></div>
+                <div id="compare-table-wrap" class="st-table-scroll"></div>
             </div>
         </div>
     </div>
@@ -6388,17 +6390,17 @@ document.addEventListener("DOMContentLoaded", function () {
     var slugs = window.SOFTTECH_ACTIONS.getCompareItems();
     var wrap = document.getElementById("compare-table-wrap");
     if (!slugs.length) {
-      wrap.innerHTML = "<p style=\"color:#666;padding:20px 0;\">No products added to compare yet. <a href=\"/index.html\" style=\"color:#3749bb;font-weight:600;\">Browse Products</a></p>";
+      wrap.innerHTML = "<p style=\"color:#666;padding:20px 0;\">No products added to compare yet. <a href=\"/index.html\" style=\"color:#0F172A;font-weight:600;\">Browse Products</a></p>";
       return;
     }
     var prods = slugs.map(function (s) { return window.SOFTTECH_CATALOG.findProduct(s); });
     var ths = prods.map(function (p) {
       return "<th style=\"padding:14px;text-align:center;min-width:200px;vertical-align:top;\">" +
         "<img src=\"" + p.image + "\" style=\"width:120px;height:120px;object-fit:contain;display:block;margin:0 auto 10px;\">" +
-        "<a href=\"/" + p.slug + "\" style=\"font-size:14px;color:#3749bb;font-weight:600;\">" + p.name + "</a>" +
+        "<a href=\"/" + p.slug + "\" style=\"font-size:14px;color:#0F172A;font-weight:600;\">" + p.name + "</a>" +
       "</th>";
     }).join("");
-    var priceRow = prods.map(function (p) { return "<td style=\"padding:12px;text-align:center;font-weight:700;color:#ef4a23;\">" + p.priceText + "</td>"; }).join("");
+    var priceRow = prods.map(function (p) { return "<td style=\"padding:12px;text-align:center;font-weight:700;color:#0D9488;\">" + p.priceText + "</td>"; }).join("");
     var brandRow = prods.map(function (p) { return "<td style=\"padding:12px;text-align:center;\">" + p.brand + "</td>"; }).join("");
     var specRow = prods.map(function (p) { return "<td style=\"padding:12px;font-size:13px;\">" + (p.specs || []).join("<br>") + "</td>"; }).join("");
     var actRow = prods.map(function (p) {

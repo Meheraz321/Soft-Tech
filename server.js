@@ -61,12 +61,25 @@ app.get(['/', '/home'], (req, res) => {
   res.sendFile(path.join(ROOT_DIR, 'index.html'));
 });
 
-app.get(['/information/offer', '/12-12-deal', '/12-12', '/city-it-mega-fair-2026'], (req, res) => {
+app.get('/information/offer', (req, res) => {
   res.redirect('/information/offer.html');
 });
 
+app.get(['/12-12-deal', '/12-12'], (req, res) => {
+  res.redirect('/information/offer.html?offer=12-12');
+});
+
+app.get('/city-it-mega-fair-2026', (req, res) => {
+  res.redirect('/information/offer.html?offer=city-it-mega-fair-2026');
+});
+
+app.get('/information/offer/info', (req, res) => {
+  const id = req.query.offer_id ? '?offer_id=' + encodeURIComponent(String(req.query.offer_id)) : '';
+  res.redirect('/information/offer.html' + id);
+});
+
 app.get('/winter-festival-laptop-deal', (req, res) => {
-  res.redirect('/laptop-notebook');
+  res.redirect('/information/offer.html?offer=winter-festival-laptop-deal');
 });
 
 app.get('/tool/pc_builder', (req, res) => {

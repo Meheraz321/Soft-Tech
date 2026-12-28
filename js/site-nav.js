@@ -25,9 +25,9 @@
     toast.id = 'softtech-toast';
     toast.style.cssText =
       'position:fixed;bottom:24px;right:24px;z-index:99999;max-width:360px;' +
-      'background:' + (type === 'error' ? '#b91c1c' : '#081621') + ';' +
+      'background:' + (type === 'error' ? '#b91c1c' : '#0C1015') + ';' +
       'color:#fff;padding:12px 18px;border-radius:6px;font-size:14px;' +
-      'box-shadow:0 8px 24px rgba(0,0,0,0.28);border-left:4px solid #ef4a23;' +
+      'box-shadow:0 8px 24px rgba(0,0,0,0.28);border:1px solid rgba(45,212,191,0.35);' +
       'display:flex;align-items:center;gap:10px;line-height:1.4;';
     toast.textContent = message;
     document.body.appendChild(toast);
@@ -88,14 +88,14 @@
               '<a href="/' + prod.slug + '" style="flex-shrink:0;"><img src="' + prod.image + '" alt="" style="width:48px;height:48px;object-fit:contain;"></a>' +
               '<div style="flex:1;min-width:0;">' +
                 '<a href="/' + prod.slug + '" style="display:block;font-size:13px;font-weight:600;color:#111;margin-bottom:4px;">' + prod.name + '</a>' +
-                '<div style="font-size:12px;color:#666;">' + (entry.qty || 1) + ' × <strong style="color:#ef4a23;">' + prod.priceText + '</strong></div>' +
+                '<div style="font-size:12px;color:#666;">' + (entry.qty || 1) + ' × <strong style="color:#0D9488;">' + prod.priceText + '</strong></div>' +
               '</div>' +
               '<span data-drawer-rm-cart="' + prod.slug + '" style="cursor:pointer;color:#999;padding:4px;" title="Remove"><i class="material-icons" style="font-size:18px;">delete</i></span>' +
             '</div>';
           }).join('');
           mcFooter.innerHTML =
             '<div style="padding:12px 15px;border-top:1px solid #eee;display:flex;justify-content:space-between;font-weight:700;font-size:14px;">' +
-              '<span>Total</span><span style="color:#ef4a23;">' + subTotal.toLocaleString('en-US') + '৳</span>' +
+              '<span>Total</span><span style="color:#0D9488;">' + subTotal.toLocaleString('en-US') + '৳</span>' +
             '</div>' +
             '<div style="padding:0 15px 15px;"><a href="/checkout/cart" class="btn" style="width:100%;display:block;text-align:center;">Checkout</a></div>';
         }
@@ -122,7 +122,7 @@
           }).join('');
           cmFooter.innerHTML =
             '<div style="padding:12px 15px;display:flex;gap:10px;align-items:center;justify-content:space-between;">' +
-              '<a href="#" class="clear-all" id="drawer-clear-cmp" style="color:#ef4a23;font-size:13px;">Clear All</a>' +
+              '<a href="#" class="clear-all" id="drawer-clear-cmp" style="color:#0D9488;font-size:13px;">Clear All</a>' +
               '<a href="/product/compare" class="btn" style="height:36px;line-height:36px;padding:0 16px;">Compare Now</a>' +
             '</div>';
         }
@@ -145,6 +145,11 @@
 
   function addToCart(slug, qty) {
     var prod = resolveProduct(slug);
+    if (!prod.price || prod.price <= 0) {
+      var status = prod.priceText || 'Out Of Stock';
+      showToast('"' + prod.name + '" is currently ' + status + ' — contact us for availability.', 'error');
+      return false;
+    }
     var items = getList(STORAGE_CART);
     var amount = parseInt(qty, 10) || 1;
     var existing = items.find(function (i) { return i.slug === prod.slug; });
@@ -156,6 +161,7 @@
     setList(STORAGE_CART, items);
     renderDrawers();
     showToast('Added "' + prod.name + '" to Cart.');
+    return true;
   }
 
   function removeFromCart(slug) {
@@ -243,8 +249,9 @@
     var buyBtn = e.target.closest('[data-buy-slug]');
     if (buyBtn) {
       e.preventDefault();
-      addToCart(buyBtn.getAttribute('data-buy-slug'), 1);
-      window.location.href = '/checkout/cart';
+      if (addToCart(buyBtn.getAttribute('data-buy-slug'), 1)) {
+        window.location.href = '/checkout/cart';
+      }
       return;
     }
 
