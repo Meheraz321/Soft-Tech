@@ -265,13 +265,7 @@ html {
   }
 }
 
-@font-face {
-  font-family: 'Material Icons';
-  font-style: normal;
-  font-weight: 400;
-  src: url("https://www.startech.com.bd/catalog/view/theme/starship/fonts/MaterialIcons-Regular.eot");
-  src: local('Material Icons'),local('MaterialIcons-Regular'),url("https://www.startech.com.bd/catalog/view/theme/starship/fonts/MaterialIcons-Regular.woff2") format('woff2'),url("https://www.startech.com.bd/catalog/view/theme/starship/fonts/MaterialIcons-Regular.woff") format('woff'),url("https://www.startech.com.bd/catalog/view/theme/starship/fonts/MaterialIcons-Regular.ttf") format('truetype');
-}
+
 
 .material-icons {
   font-family: 'Material Icons';
